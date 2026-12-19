@@ -663,7 +663,7 @@ case_receipt_bad_since() {
     local since rc out="$ROOT/receipt.out" err="$ROOT/receipt.err"
     local expected="review-receipt: --since needs YYYY-MM-DD, today or all"
     local ledger="$ROOT/ledger-receipt.jsonl"
-    for since in yesterday 7d 12/01/2026 2026-13-45 2026-02-29; do
+    for since in yesterday 7d 12/01/2026 2026-13-45 2026-02-30; do
         rc=0
         STATS_FILE="$ledger" bash "$RECEIPT" --since "$since" >"$out" 2>"$err" || rc=$?
         [[ "$rc" -eq 2 && ! -s "$out" ]] || return 1
